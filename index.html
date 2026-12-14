@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Веломастерская «Круг» — настройка, мойка и доставка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --graphite:#17171a; --graphite-2:#212126; --ink:#f2f0ec; --muted:#a9a6a0;
+        --accent:#ff5a1f; --line:#34343a; }
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+body { background:var(--graphite); color:var(--ink); font-family:'Segoe UI',Arial,sans-serif; }
+h1,h2,h3,.oswald { font-family:'Oswald','Segoe UI',Arial,sans-serif; font-weight:600; letter-spacing:.5px; }
+.wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+a { color:inherit; }
+
+/* NAV */
+nav { background:rgba(23,23,26,.96); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+nav .wrap { display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:64px; flex-wrap:wrap; padding-top:8px; padding-bottom:8px; }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.brand svg { width:38px; height:38px; flex-shrink:0; }
+.brand .bt { line-height:1.1; }
+.brand .bt small { display:block; font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:2px; }
+.brand .bt b { font-family:'Oswald',sans-serif; font-size:1.25rem; letter-spacing:3px; }
+.menu { display:flex; gap:20px; flex-wrap:wrap; }
+.menu a { text-decoration:none; font-size:.9rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; padding:6px 0; border-bottom:2px solid transparent; transition:.2s; }
+.menu a:hover { color:var(--ink); border-bottom-color:var(--accent); }
+
+/* HERO */
+.hero { display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; padding:64px 44px; }
+.hero h1 { font-size:clamp(2.3rem,5.6vw,4.3rem); line-height:1.05; text-transform:uppercase; }
+.hero h1 .big { display:block; color:#fff; }
+.hero h1 .small { display:block; font-size:clamp(1.15rem,2.4vw,1.7rem); font-weight:500; color:var(--muted); margin-top:14px; letter-spacing:2px; }
+.hero p.lead { margin:20px 0 30px; color:#cfccc6; font-size:1.05rem; line-height:1.6; max-width:520px; }
+.btn-main { display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
+  padding:18px 40px; border-radius:40px; font-family:'Oswald',sans-serif; font-weight:600;
+  font-size:1.1rem; letter-spacing:1px; text-transform:uppercase;
+  box-shadow:0 12px 28px rgba(255,90,31,.35); transition:.2s; }
+.btn-main:hover { transform:translateY(-3px); box-shadow:0 16px 34px rgba(255,90,31,.45); }
+.hero-img { width:100%; height:clamp(260px,42vw,420px); object-fit:cover; border-radius:22px;
+  box-shadow:0 24px 50px rgba(0,0,0,.5); border:1px solid var(--line); }
+
+/* SECTIONS */
+section { padding:56px 0; }
+.eyebrow { color:var(--accent); font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:3px; font-size:.85rem; margin-bottom:8px; }
+h2 { font-size:clamp(1.7rem,3.4vw,2.5rem); text-transform:uppercase; margin-bottom:14px; }
+.sub { color:var(--muted); max-width:760px; line-height:1.7; margin-bottom:26px; }
+.rule { height:3px; width:64px; background:var(--accent); margin-bottom:18px; }
+
+/* PHOTOS */
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.duo img, .split img { width:100%; object-fit:cover; border-radius:18px; border:1px solid var(--line); box-shadow:0 16px 36px rgba(0,0,0,.4); }
+.duo img { height:clamp(200px,28vw,320px); }
+.split { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; }
+.split img { height:clamp(230px,30vw,360px); }
+.split.rev .txt { order:2; }
+.split .txt p { color:#cfccc6; line-height:1.75; margin-bottom:14px; }
+.split .txt ul { margin:0 0 14px 20px; color:#cfccc6; line-height:1.9; }
+.split .txt b { color:#fff; }
+
+/* DELIVERY */
+.delivery { background:var(--graphite-2); border:1px solid var(--line); border-radius:22px; overflow:hidden;
+  display:grid; grid-template-columns:1fr 1fr; }
+.delivery img { width:100%; height:100%; min-height:260px; object-fit:cover; }
+.delivery .txt { padding:34px; }
+.delivery .tag { color:var(--accent); font-family:'Oswald',sans-serif; font-size:1.6rem; text-transform:uppercase; }
+.delivery .txt p { color:#cfccc6; line-height:1.7; margin:12px 0 22px; }
+
+/* CALC */
+.calc { display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:start; }
+.svc { background:var(--graphite-2); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin-bottom:14px;
+  display:flex; align-items:center; gap:14px; cursor:pointer; transition:.15s; }
+.svc:hover { border-color:var(--accent); }
+.svc input { width:22px; height:22px; accent-color:var(--accent); cursor:pointer; flex-shrink:0; }
+.svc .name { font-family:'Oswald',sans-serif; font-weight:600; font-size:1.1rem; text-transform:uppercase; letter-spacing:1px; }
+.svc .desc { color:var(--muted); font-size:.9rem; margin-top:3px; }
+.svc .price { margin-left:auto; font-family:'Oswald',sans-serif; font-weight:700; font-size:1.2rem; color:var(--accent); white-space:nowrap; }
+.svc.checked { border-color:var(--accent); background:#26201c; }
+.sum-card { background:#000; border:1px solid var(--line); border-radius:16px; padding:26px; position:sticky; top:84px; }
+.sum-card .label { font-size:.8rem; text-transform:uppercase; letter-spacing:2px; color:var(--muted); }
+.sum-card .total { font-family:'Oswald',sans-serif; font-size:2.8rem; font-weight:700; color:var(--accent); margin:6px 0 4px; }
+.sum-card .picked { font-size:.95rem; color:#cfccc6; min-height:44px; }
+form { margin-top:18px; display:flex; flex-direction:column; gap:12px; }
+label.f { font-size:.85rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+input.t { padding:15px 16px; border:2px solid var(--line); border-radius:12px; font-size:1rem;
+  background:var(--graphite-2); color:var(--ink); }
+input.t:focus { outline:none; border-color:var(--accent); }
+input.t.invalid { border-color:#ff3838; background:#2a1717; }
+.err { color:#ff6b6b; font-size:.85rem; display:none; }
+.err.show { display:block; }
+button.send { background:var(--accent); color:#fff; border:none; padding:17px; border-radius:32px;
+  font-family:'Oswald',sans-serif; font-size:1.05rem; font-weight:600; letter-spacing:1px;
+  text-transform:uppercase; cursor:pointer; transition:.2s; }
+button.send:hover { filter:brightness(1.1); transform:translateY(-2px); }
+button.send:disabled { background:#2f2d2a; color:#7d7a74; cursor:not-allowed; box-shadow:none; transform:none; filter:none; }
+button.send:disabled:hover { transform:none; filter:none; }
+.send-note { display:none; margin-top:12px; font-size:.88rem; line-height:1.5; color:#ff6b6b; text-align:center; }
+.send-note.show { display:block; }
+.done { display:none; background:#12241a; border:2px solid #2b8a3e; border-radius:14px; padding:20px; color:#d8f3e4; }
+.done.show { display:block; }
+.done h3 { color:#69db7c; margin-bottom:8px; font-size:1.2rem; }
+.done li { margin-left:18px; line-height:1.7; }
+
+/* FOOTER */
+footer { background:#000; color:#8f8c86; text-align:center; padding:34px 20px; border-top:1px solid var(--line); }
+footer b { color:#fff; font-family:'Oswald',sans-serif; letter-spacing:2px; }
+footer a { color:var(--accent); }
+
+@media (max-width:760px) {
+  nav .wrap { justify-content:center; text-align:center; }
+  .menu { justify-content:center; gap:14px; }
+  .menu a { font-size:.78rem; }
+  .hero { grid-template-columns:1fr; padding:36px 24px; }
+  .hero-img { order:-1; }
+  .hero p.lead { margin:16px 0 24px; }
+  .btn-main { display:block; text-align:center; }
+  .calc { grid-template-columns:1fr; }
+  .calc > * { min-width:0; }
+  .svc { flex-wrap:wrap; }
+  .svc > span { min-width:0; }
+  input.t { width:100%; }
+  .sum-card { position:static; }
+  .split, .delivery, .duo { grid-template-columns:1fr; }
+  .split.rev .txt { order:0; }
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="27" fill="none" stroke="#ff5a1f" stroke-width="5"/>
+      <circle cx="32" cy="32" r="6" fill="#ff5a1f"/>
+      <g stroke="#f2f0ec" stroke-width="2.5">
+        <line x1="32" y1="7" x2="32" y2="26"/><line x1="32" y1="38" x2="32" y2="57"/>
+        <line x1="7" y1="32" x2="26" y2="32"/><line x1="38" y1="32" x2="57" y2="32"/>
+      </g>
+    </svg>
+    <span class="bt"><small>Веломастерская</small><b>КРУГ</b></span>
+  </a>
+  <div class="menu">
+    <a href="#workshop">Мастерская</a>
+    <a href="#tune">Настройка</a>
+    <a href="#wash">Мойка</a>
+    <a href="#delivery">Доставка</a>
+    <a href="#calc">Расчёт</a>
+  </div>
+</div></nav>
+
+<header class="wrap hero" id="top">
+  <div>
+    <h1>
+      <span class="big">Подготовь велосипед к сезону</span>
+      <span class="small">Настройка, мойка и доставка</span>
+    </h1>
+    <p class="lead">Весной пора выкатиться в город. Отметьте нужные услуги — увидите цену сразу и оставите заявку в один клик.</p>
+    <a class="btn-main" href="#calc">Рассчитать стоимость</a>
+  </div>
+  <img class="hero-img" src="photos/hero-new.jpg" alt="Веломастерская «Круг»">
+</header>
+
+<section id="workshop" class="wrap">
+  <div class="eyebrow">О мастерской</div>
+  <h2>Мастерская «Круг»</h2>
+  <div class="rule"></div>
+  <p class="sub">Небольшая городская веломастерская, где к каждому велосипеду подходят спокойно и внимательно.
+  Здесь не гоняют за сроками: сначала осмотр, потом работа, в конце — проверка на ходу. Мы работаем с городскими,
+  складными и горными велосипедами: выправим то, что мешает ехать, и объясним, что было не так.</p>
+  <div class="duo">
+    <img src="photos/bike-hero.jpg" alt="Верстак мастерской">
+    <img src="photos/bike-workshop.jpg" alt="Рабочее место мастера">
+  </div>
+  <p class="sub" style="margin-top:22px;">На фото — два рабочих угла мастерской: общий вид и верстак, на котором
+  проходит основная работа. Всё, что нужно для настройки и мойки, всегда под рукой — поэтому велосипед не стоит
+  в очереди неделями.</p>
+</section>
+
+<section id="tune" class="wrap">
+  <div class="eyebrow">Услуга · 1 200 ₽</div>
+  <h2>Настройка</h2>
+  <div class="rule"></div>
+  <div class="split">
+    <img src="photos/bike-tune.jpg" alt="Настройка велосипеда">
+    <div class="txt">
+      <p>Полная настройка перед сезоном: велосипед после зимы обычно «глохнет» — тормоза зажаты, передачи
+      переключаются с задержкой, колёса спустили. Мы возвращаем ему рабочий вид.</p>
+      <ul>
+        <li><b>Тормоза</b> — регулировка, свободный ход, проверка колодок и дисков.</li>
+        <li><b>Передачи</b> — точность переключения, натяжение троса, ограничители.</li>
+        <li><b>Колёса</b> — натяжение спиц, ровность, давление в шинах.</li>
+        <li><b>Руль и рулевая</b> — люфт, затяжка, положение.</li>
+        <li><b>Цепь и привод</b> — смазка, проверка износа.</li>
+      </ul>
+      <p>По завершении — контрольная поездка по мастерской и короткий отчёт: что сделано и за чем стоит
+      следить ближайший месяц.</p>
+    </div>
+  </div>
+</section>
+
+<section id="wash" class="wrap">
+  <div class="eyebrow">Услуга · 600 ₽</div>
+  <h2>Мойка</h2>
+  <div class="rule"></div>
+  <div class="split rev">
+    <div class="txt">
+      <p>Аккуратная чистка без химии по краске: снимаем дорожную грязь, песок и налёт, не размазывая их
+      по раме. Велосипед выглядит свежим и, что важнее, готов к настройке — грязь не мешает работать тормозам
+      и перекидкам.</p>
+      <ul>
+        <li><b>Каркас и рама</b> — мягкие средства, защита краски и наклеек.</li>
+        <li><b>Привод</b> — цепь, звёзды и шестерни очищаются от старой смазки с грязью.</li>
+        <li><b>Колёса и тормоза</b> — песок из протектора, грязь с ободов и дисков.</li>
+        <li><b>Финиш</b> — сушка и лёгкая смазка цепи, чтобы не появилась ржавчина.</li>
+      </ul>
+      <p>Мойку можно заказать отдельно или добавить к настройке — так выйдет дешевле и результат
+      будет заметнее.</p>
+    </div>
+    <img src="photos/bike-wash.jpg" alt="Мойка велосипеда">
+  </div>
+</section>
+
+<section id="delivery" class="wrap">
+  <div class="delivery">
+    <img src="photos/bike-delivery.jpg" alt="Доставка велосипеда">
+    <div class="txt">
+      <div class="eyebrow">Услуга · 400 ₽</div>
+      <div class="tag">Доставка</div>
+      <p>Не хочется тащить велосипед самому? Привезём готовый домой или заберём на обслуживание.
+      Отметьте галочку «Доставка» в расчёте ниже — сумма обновится сразу.</p>
+    </div>
+  </div>
+</section>
+
+<section id="calc" class="wrap">
+  <div class="eyebrow">Заявка</div>
+  <h2>Расчёт и заявка</h2>
+  <div class="rule"></div>
+  <p class="sub">Отметьте одну или несколько услуг — сумма обновится сразу.</p>
+  <div class="calc">
+    <div>
+      <label class="svc" id="svc-tune">
+        <input type="checkbox" data-price="1200" data-name="Настройка">
+        <span><span class="name">Настройка велосипеда</span><span class="desc">Тормоза, передачи, колёса</span></span>
+        <span class="price">1 200 ₽</span>
+      </label>
+      <label class="svc" id="svc-wash">
+        <input type="checkbox" data-price="600" data-name="Мойка">
+        <span><span class="name">Мойка</span><span class="desc">Аккуратная чистка рамы и деталей</span></span>
+        <span class="price">600 ₽</span>
+      </label>
+      <label class="svc" id="svc-del">
+        <input type="checkbox" data-price="400" data-name="Доставка">
+        <span><span class="name">Доставка</span><span class="desc">Привезём готовый велосипед</span></span>
+        <span class="price">400 ₽</span>
+      </label>
+      <div class="err" id="err-services">Отметьте хотя бы одну услугу</div>
+
+      <form id="order" novalidate>
+        <label class="f" for="name">Имя</label>
+        <input class="t" id="name" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+        <div class="err" id="err-name">Укажите имя</div>
+
+        <label class="f" for="contact">Телефон или почта</label>
+        <input class="t" id="contact" type="text" placeholder="+7 900 000-00-00 или mail@example.com" autocomplete="tel">
+        <div class="err" id="err-contact">Оставьте телефон или почту</div>
+
+        <button class="send" type="submit" disabled>Отправить заявку</button>
+        <div class="send-note" id="send-note">Заявку пока нельзя отправить — заполните отмеченные поля</div>
+      </form>
+
+      <div class="done" id="done">
+        <h3>Заявка готова ✓</h3>
+        <div id="done-list"></div>
+      </div>
+    </div>
+
+    <aside class="sum-card">
+      <div class="label">Итого</div>
+      <div class="total" id="total">0 ₽</div>
+      <div class="picked" id="picked">Услуги не выбраны</div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <p><b>ВЕЛОМАСТЕРСКАЯ «КРУГ»</b><br>
+  Настройка · Мойка · Доставка<br>
+  <a href="#calc">Оставить заявку</a></p>
+</footer>
+
+<script>
+const boxes = [...document.querySelectorAll('.svc input')];
+const totalEl = document.getElementById('total');
+const pickedEl = document.getElementById('picked');
+const errSvc = document.getElementById('err-services');
+
+function fmt(n) { return n.toLocaleString('ru-RU') + ' ₽'; }
+
+function update() {
+  let sum = 0, names = [];
+  boxes.forEach(b => {
+    const row = b.closest('.svc');
+    row.classList.toggle('checked', b.checked);
+    if (b.checked) { sum += +b.dataset.price; names.push(b.dataset.name); }
+  });
+  totalEl.textContent = fmt(sum);
+  pickedEl.textContent = names.length ? names.join(' + ') : 'Услуги не выбраны';
+  if (names.length) errSvc.classList.remove('show');
+}
+boxes.forEach(b => b.addEventListener('change', update));
+
+function showErr(id, input, on) {
+  document.getElementById(id).classList.toggle('show', on);
+  if (input) input.classList.toggle('invalid', on);
+}
+
+const nameEl = document.getElementById('name');
+const contactEl = document.getElementById('contact');
+const sendBtn = document.querySelector('button.send');
+const sendNote = document.getElementById('send-note');
+const touched = { svc:false, name:false, contact:false };
+
+function check() {
+  const noSvc = !boxes.some(b => b.checked);
+  const noName = !nameEl.value.trim();
+  const c = contactEl.value.trim();
+  const phoneOk = /\+?[\d\s()\-]{10,}/.test(c) && c.replace(/\D/g,'').length >= 10;
+  const mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);
+  const noContact = !c;
+  const badContact = !noContact && !phoneOk && !mailOk;
+  return { noSvc, noName, noContact, badContact,
+           ok: !noSvc && !noName && !noContact && !badContact };
+}
+
+function render() {
+  const v = check();
+  document.getElementById('err-contact').textContent =
+    v.noContact ? 'Оставьте телефон или почту' : 'Похоже, ошибка: нужен телефон или адрес почты';
+  showErr('err-services', null, v.noSvc && touched.svc);
+  showErr('err-name', nameEl, v.noName && touched.name);
+  showErr('err-contact', contactEl, (v.noContact || v.badContact) && touched.contact);
+  sendBtn.disabled = !v.ok;
+  sendNote.classList.toggle('show', !v.ok);
+  return v;
+}
+
+boxes.forEach(b => b.addEventListener('change', () => { touched.svc = true; render(); }));
+[nameEl, contactEl].forEach(el => {
+  el.addEventListener('input', () => { touched[el === nameEl ? 'name' : 'contact'] = true; render(); });
+  el.addEventListener('blur', () => { touched[el === nameEl ? 'name' : 'contact'] = true; render(); });
+});
+
+document.getElementById('order').addEventListener('submit', e => {
+  e.preventDefault();
+  touched.svc = touched.name = touched.contact = true;
+  const v = render();
+
+  if (!v.ok) {
+    if (v.noSvc) document.getElementById('svc-tune').scrollIntoView({block:'center'});
+    else if (v.noName) nameEl.focus();
+    else contactEl.focus();
+    document.getElementById('done').classList.remove('show');
+    return;
+  }
+
+  const chosen = boxes.filter(b => b.checked);
+  const c = contactEl.value.trim();
+  const sum = chosen.reduce((a,b) => a + +b.dataset.price, 0);
+  document.getElementById('done-list').innerHTML =
+    '<ul><li>Услуги: ' + chosen.map(b=>b.dataset.name + ' (' + fmt(+b.dataset.price) + ')').join(', ') + '</li>' +
+    '<li>Итого: <b>' + fmt(sum) + '</b></li>' +
+    '<li>Имя: ' + nameEl.value.trim() + '</li>' +
+    '<li>Контакт: ' + c + '</li></ul>' +
+    '<p style="margin-top:10px;color:#a9bdb0;">Свяжемся с вами и договоримся о времени.</p>';
+  document.getElementById('done').classList.add('show');
+  document.getElementById('done').scrollIntoView({block:'center'});
+});
+
+update();
+render();
+</script>
+</body>
+</html>
